@@ -1,0 +1,59 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --brand: #0A66C2;
+  --brand-hover: #004182;
+  --bg: #F3F6F8;
+  --surface: #FFFFFF;
+  --border: #E5E7EB;
+  --input-border: #D1D5DB;
+  --text-primary: #111827;
+  --text-muted: #6B7280;
+  --success: #057642;
+  --warning: #B45309;
+  --error: #B91C1C;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand text-white font-semibold px-6 py-2.5 rounded-pill transition-colors duration-150;
+  }
+  .btn-primary:hover {
+    @apply bg-brand-hover;
+  }
+  .btn-secondary {
+    @apply border border-brand text-brand font-semibold px-6 py-2.5 rounded-pill transition-colors duration-150 bg-transparent;
+  }
+  .btn-secondary:hover {
+    @apply bg-brand/5;
+  }
+  .card {
+    @apply bg-surface border border-border rounded-card p-6;
+  }
+  .input-field {
+    @apply w-full h-11 px-3 border border-input-border rounded-lg text-sm transition-colors duration-150 focus:border-brand focus:ring-1 focus:ring-brand/20 outline-none;
+  }
+  .label {
+    @apply block text-sm font-medium text-text-primary mb-1.5;
+  }
+  .page-title {
+    @apply text-[28px] font-bold text-text-primary leading-tight;
+  }
+  .section-header {
+    @apply text-xl font-semibold text-text-primary;
+  }
+  .text-caption {
+    @apply text-xs text-text-muted;
+  }
+}
